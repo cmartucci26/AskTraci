@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRACI Industrial</title>
+<meta name="description" content="TRACI reads the machine's PLC program, prints, and live data, then tells the technician on shift what went wrong in plain language.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjIwOS4wIDM2Mi4wIDc2LjAwIDc2LjAwIj48cGF0aCBmaWxsPSJyZ2IoMTAuMTk4OTc1JSwgMTAuMTk4OTc1JSwgMTAuMTk4OTc1JSkiIGQ9Ik0gMjI2LjY0ODQzOCAzNjUuMjUgTCAyNjkuODUxNTYyIDM2NS4yNSBDIDI3MC43OTY4NzUgMzY1LjI1IDI3MS43MzA0NjkgMzY1LjM0Mzc1IDI3Mi42NjAxNTYgMzY1LjUyNzM0NCBDIDI3My41ODU5MzggMzY1LjcxMDkzOCAyNzQuNDg4MjgxIDM2NS45ODQzNzUgMjc1LjM1OTM3NSAzNjYuMzQ3NjU2IEMgMjc2LjIzNDM3NSAzNjYuNzA3MDMxIDI3Ny4wNjI1IDM2Ny4xNTIzNDQgMjc3Ljg1MTU2MiAzNjcuNjc1NzgxIEMgMjc4LjYzNjcxOSAzNjguMjAzMTI1IDI3OS4zNjMyODEgMzY4LjgwMDc4MSAyODAuMDMxMjUgMzY5LjQ2ODc1IEMgMjgwLjY5OTIxOSAzNzAuMTM2NzE5IDI4MS4yOTY4NzUgMzcwLjg2MzI4MSAyODEuODI0MjE5IDM3MS42NDg0MzggQyAyODIuMzQ3NjU2IDM3Mi40Mzc1IDI4Mi43OTI5NjkgMzczLjI2NTYyNSAyODMuMTUyMzQ0IDM3NC4xNDA2MjUgQyAyODMuNTE1NjI1IDM3NS4wMTE3MTkgMjgzLjc4OTA2MiAzNzUuOTE0MDYyIDI4My45NzI2NTYgMzc2LjgzOTg0NCBDIDI4NC4xNTYyNSAzNzcuNzY5NTMxIDI4NC4yNSAzNzguNzAzMTI1IDI4NC4yNSAzNzkuNjQ4NDM4IEwgMjg0LjI1IDQyMi44NTE1NjIgQyAyODQuMjUgNDIzLjc5Njg3NSAyODQuMTU2MjUgNDI0LjczMDQ2OSAyODMuOTcyNjU2IDQyNS42NjAxNTYgQyAyODMuNzg5MDYyIDQyNi41ODU5MzggMjgzLjUxNTYyNSA0MjcuNDg4MjgxIDI4My4xNTIzNDQgNDI4LjM1OTM3NSBDIDI4Mi43OTI5NjkgNDI5LjIzNDM3NSAyODIuMzQ3NjU2IDQzMC4wNjI1IDI4MS44MjQyMTkgNDMwLjg1MTU2MiBDIDI4MS4yOTY4NzUgNDMxLjYzNjcxOSAyODAuNjk5MjE5IDQzMi4zNjMyODEgMjgwLjAzMTI1IDQzMy4wMzEyNSBDIDI3OS4zNjMyODEgNDMzLjY5OTIxOSAyNzguNjM2NzE5IDQzNC4yOTY4NzUgMjc3Ljg1MTU2MiA0MzQuODI0MjE5IEMgMjc3LjA2MjUgNDM1LjM0NzY1NiAyNzYuMjM0Mzc1IDQzNS43OTI5NjkgMjc1LjM1OTM3NSA0MzYuMTUyMzQ0IEMgMjc0LjQ4ODI4MSA0MzYuNTE1NjI1IDI3My41ODU5MzggNDM2Ljc4OTA2MiAyNzIuNjYwMTU2IDQzNi45NzI2NTYgQyAyNzEuNzMwNDY5IDQzNy4xNTYyNSAyNzAuNzk2ODc1IDQzNy4yNSAyNjkuODUxNTYyIDQzNy4yNSBMIDIyNi42NDg0MzggNDM3LjI1IEMgMjI1LjcwMzEyNSA0MzcuMjUgMjI0Ljc2OTUzMSA0MzcuMTU2MjUgMjIzLjgzOTg0NCA0MzYuOTcyNjU2IEMgMjIyLjkxNDA2MiA0MzYuNzg5MDYyIDIyMi4wMTE3MTkgNDM2LjUxNTYyNSAyMjEuMTQwNjI1IDQzNi4xNTIzNDQgQyAyMjAuMjY1NjI1IDQzNS43OTI5NjkgMjE5LjQzNzUgNDM1LjM0NzY1NiAyMTguNjQ4NDM4IDQzNC44MjQyMTkgQyAyMTcuODYzMjgxIDQzNC4yOTY4NzUgMjE3LjEzNjcxOSA0MzMuNjk5MjE5IDIxNi40Njg3NSA0MzMuMDMxMjUgQyAyMTUuODAwNzgxIDQzMi4zNjMyODEgMjE1LjIwMzEyNSA0MzEuNjM2NzE5IDIxNC42NzU3ODEgNDMwLjg1MTU2MiBDIDIxNC4xNTIzNDQgNDMwLjA2MjUgMjEzLjcwNzAzMSA0MjkuMjM0Mzc1IDIxMy4zNDc2NTYgNDI4LjM1OTM3NSBDIDIxMi45ODQzNzUgNDI3LjQ4ODI4MSAyMTIuNzEwOTM4IDQyNi41ODU5MzggMjEyLjUyNzM0NCA0MjUuNjYwMTU2IEMgMjEyLjM0Mzc1IDQyNC43MzA0NjkgMjEyLjI1IDQyMy43OTY4NzUgMjEyLjI1IDQyMi44NTE1NjIgTCAyMTIuMjUgMzc5LjY0ODQzOCBDIDIxMi4yNSAzNzguNzAzMTI1IDIxMi4zNDM3NSAzNzcuNzY5NTMxIDIxMi41MjczNDQgMzc2LjgzOTg0NCBDIDIxMi43MTA5MzggMzc1LjkxNDA2MiAyMTIuOTg0Mzc1IDM3NS4wMTE3MTkgMjEzLjM0NzY1NiAzNzQuMTQwNjI1IEMgMjEzLjcwNzAzMSAzNzMuMjY1NjI1IDIxNC4xNTIzNDQgMzcyLjQzNzUgMjE0LjY3NTc4MSAzNzEuNjQ4NDM4IEMgMjE1LjIwMzEyNSAzNzAuODYzMjgxIDIxNS44MDA3ODEgMzcwLjEzNjcxOSAyMTYuNDY4NzUgMzY5LjQ2ODc1IEMgMjE3LjEzNjcxOSAzNjguODAwNzgxIDIxNy44NjMyODEgMzY4LjIwMzEyNSAyMTguNjQ4NDM4IDM2Ny42NzU3ODEgQyAyMTkuNDM3NSAzNjcuMTUyMzQ0IDIyMC4yNjU2MjUgMzY2LjcwNzAzMSAyMjEuMTQwNjI1IDM2Ni4zNDc2NTYgQyAyMjIuMDExNzE5IDM2NS45ODQzNzUgMjIyLjkxNDA2MiAzNjUuNzEwOTM4IDIyMy44Mzk4NDQgMzY1LjUyNzM0NCBDIDIyNC43Njk1MzEgMzY1LjM0Mzc1IDIyNS43MDMxMjUgMzY1LjI1IDIyNi42NDg0MzggMzY1LjI1IFogTSAyMjYuNjQ4NDM4IDM2NS4yNSAiLz48cGF0aCBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGQ9Ik0gMjIzLjQ4MDQ2OSAzNzcuNDEwMTU2IEwgMjczLjAxOTUzMSAzNzcuNDEwMTU2IEwgMjczLjAxOTUzMSAzOTEuMDMxMjUgTCAyNTUuNjc5Njg4IDM5MS4wMzEyNSBMIDIzOC4zNDM3NSA0MjUuMDg5ODQ0IEwgMjM4LjM0Mzc1IDM5MS4wMzEyNSBMIDIyMy40ODA0NjkgMzkxLjAzMTI1IFogTSAyMjMuNDgwNDY5IDM3Ny40MTAxNTYgIi8+PHBhdGggZmlsbD0icmdiKDk0Ljg5ODk4NyUsIDc0LjUwODY2NyUsIDAlKSIgZD0iTSAyNTguMTU2MjUgMzk4LjQ2NDg0NCBMIDI2OS45MjE4NzUgNDI1LjA4OTg0NCBMIDI0NC41OTc2NTYgNDI1LjA4OTg0NCBaIE0gMjU4LjE1NjI1IDM5OC40NjQ4NDQgIi8+PC9zdmc+">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sales page, plain and confident. Results up front, short lines, one ask: book a demo.
+   IDEA: the TRACI Assist session. A question typed at the machine, an answer with its sources.
+   PICTURE: short looping clips: typing into TRACI, the plant-floor band, the program trace, one-way data.
+   COLOUR/TYPE: TRACI brand. Graphite, Off White, Industrial Yellow accent. Inter + DM Mono labels.
+   LAYOUT: ChatPLC simplicity. Six sections, lots of air. */
+:root{color-scheme:light dark;
+ --g:#1A1A1A;--y:#F2BE00;
+ --bg:light-dark(#F7F8FA,#121314);--card:light-dark(#FFFFFF,#1C1D1F);--soft:light-dark(#EEF4FF,#191B1E);
+ --ink:light-dark(#2A3848,#E7EAEE);--head:light-dark(#1A1A1A,#FFFFFF);--mute:light-dark(#566474,#A3ADB8);
+ --line:light-dark(#E1E4E9,#2C2F33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(72px,10vw,140px)}
+h1,h2,h3{color:var(--head);margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(32px,4vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+h3{font-size:19px;line-height:1.3;letter-spacing:-.01em}
+p{margin:0}
+.hl{background:linear-gradient(transparent 62%,rgba(242,190,0,.6) 62%)}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:54ch}
+.lbl{font:500 12px/1.3 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.lbl::before{content:"";width:18px;height:2px;background:var(--y);flex:none}
+.center{text-align:center}.center .lbl{justify-content:center}.center .lede{margin-inline:auto}.center h2{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font:600 15px/1 Inter,sans-serif;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.step:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.b-y{background:var(--y);color:var(--g)}
+.b-g{background:light-dark(#E6E8EC,#26292D);color:var(--head)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}
+.logo{display:block;height:53px}.logo svg{height:100%;width:auto;display:block}
+.lg-r{display:none}
+:root[data-theme=dark] .lg-c{display:none}:root[data-theme=dark] .lg-r{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-c{display:none}:root:not([data-theme=light]) .lg-r{display:block}}
+nav{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:500}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--head)}
+nav .btn{color:var(--g);min-height:42px;padding:0 18px}
+@media(max-width:700px){nav a:not(.btn){display:none}.logo{height:46px}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(56px,8vw,110px)}
+.hero .lede{margin:24px 0 32px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.works{margin-top:40px;font-size:14px;color:var(--mute)}
+.works b{display:block;font:500 11px/1 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.works span{display:inline-block;font-weight:700;color:var(--head);margin-right:18px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+/* app window */
+.app{background:#161718;border-radius:14px;box-shadow:0 40px 80px -30px rgba(10,12,16,.55),0 0 0 1px rgba(255,255,255,.06);overflow:hidden;color:#E9E9E9;font-size:14px}
+.bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:#0F1011;border-bottom:1px solid #26282b}
+.bar i{width:10px;height:10px;border-radius:50%;background:#3a3d41}
+.bar em{margin-left:auto;font:400 11px 'DM Mono',monospace;color:#7c838b;font-style:normal}
+.appb{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:420px}
+.side{background:#1A1A1A;border-right:1px solid #26282b;padding:16px 12px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#BFC4CA}
+.side .ico{width:38px;height:38px;margin:0 0 14px 4px}.side .ico svg{width:100%;height:100%}
+.side .it{padding:7px 8px;border-radius:6px}
+.side .on{color:#fff;font-weight:600;box-shadow:inset 2px 0 0 var(--y);background:#222427}
+.side .mode{margin-top:auto;border-top:1px solid #2b2e31;padding-top:12px;font:500 10px 'DM Mono',monospace;letter-spacing:.12em;color:#8a9199}
+.side .mode span{display:block;margin-top:8px;font:500 12px Inter,sans-serif;letter-spacing:0;color:#E6E6E6}
+.side .mode span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--y);margin-right:7px}
+.chat{display:flex;flex-direction:column;padding:18px;gap:12px}
+.msgs{flex:1;display:flex;flex-direction:column;gap:12px;justify-content:flex-end;min-height:310px}
+.q{align-self:flex-end;max-width:85%;background:#2A2D31;padding:10px 14px;border-radius:12px 12px 2px 12px;opacity:0;transform:translateY(8px);transition:.35s}
+.a{border:1px solid #2c2f33;border-radius:10px;padding:14px 16px;background:#1C1D1F;opacity:0;transform:translateY(8px);transition:.35s;line-height:1.55}
+.a b{color:#fff}.show{opacity:1!important;transform:none!important}
+.think{font:400 12px 'DM Mono',monospace;color:#9aa1a9;display:flex;gap:8px;align-items:center;opacity:0;transition:.3s}
+.think::before{content:"";width:12px;height:12px;border:2px solid var(--y);border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.src{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.src span{font:500 11px 'DM Mono',monospace;color:#d9dde2;background:#26292d;border:1px solid #34383d;padding:4px 8px;border-radius:4px}
+.inp{display:flex;align-items:center;gap:10px;background:#232528;border-radius:24px;padding:10px 10px 10px 16px;color:#fff;min-height:44px}
+.inp .t,.bigin .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inp .t:empty::before{content:"What would you like to know?";color:#80878f}
+.caret{display:inline-block;width:2px;height:16px;background:var(--y);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.send{width:30px;height:30px;border-radius:50%;background:#34373b;display:grid;place-items:center;flex:none;transition:.2s}
+.send.go{background:var(--y)}.send svg{width:14px;height:14px}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+@media(max-width:560px){.appb{grid-template-columns:1fr}.side{display:none}.msgs{min-height:330px}}
+/* clip band */
+.clip{position:relative;border-radius:16px;overflow:hidden;background:#1A1A1A;padding:clamp(44px,6vw,76px) 0;display:flex;flex-direction:column;gap:16px}
+.clip .ov{display:grid;place-items:center;padding:10px 20px}
+.clip .lbl{justify-content:center;color:#8a9199;margin-bottom:0}
+.clip h2{text-align:center;font-size:clamp(26px,3vw,38px);padding:0 20px;margin-bottom:10px;color:#fff}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq>div{display:flex;gap:10px;width:max-content;animation:mq 60s linear infinite}
+.mq.rev>div{animation-direction:reverse}
+.mq span{white-space:nowrap;font-size:14px;padding:9px 14px;border-radius:6px;background:#26292D;border:1px solid #34383D;color:#C9CED4}
+.mq span:nth-child(3n+2){border-color:rgba(242,190,0,.55);color:#fff}
+@keyframes mq{to{transform:translateX(-50%)}}
+.bigin{width:min(640px,100%);background:#fff;border:2px solid #F2BE00;border-radius:10px;display:flex;align-items:center;gap:12px;padding:16px 16px 16px 22px;font-size:17px;color:#1A1A1A;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+.bigin .send{background:#F2BE00}.bigin .send.go{background:var(--y)}
+.bigin .send svg path{stroke:#1A1A1A}.bigin .send.go svg path{stroke:#1A1A1A}
+@media(max-width:600px){.bigin .t{white-space:normal;font-size:15px}}
+/* results */
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
+@media(max-width:700px){.res{grid-template-columns:1fr}}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(28px,3vw,44px);text-align:left}
+.rc .big{font-size:clamp(72px,10vw,128px);font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--head)}
+.rc .big .u{color:var(--y)}
+.rc p{margin-top:16px;font-size:18px;color:var(--mute);max-width:32ch}
+.basis{margin-top:18px;font-size:13px;color:var(--mute)}
+/* how */
+.how{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:48px}
+@media(max-width:900px){.how{grid-template-columns:1fr}}
+.stage{position:relative;aspect-ratio:4/3;border-radius:14px;background:#161718;overflow:hidden}
+.stage>div{position:absolute;inset:0;opacity:0;transition:opacity .6s;display:grid;place-items:center;padding:6%}
+.stage>div.on{opacity:1}
+.stage svg{width:100%;height:100%;overflow:visible}
+.stage .cap{position:absolute;left:18px;top:16px;font:500 11px 'DM Mono',monospace;letter-spacing:.16em;color:#8a9199;text-transform:uppercase}
+.step{all:unset;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr);padding:24px 0;border-bottom:1px solid var(--line);position:relative}
+.step:first-child{border-top:1px solid var(--line)}
+.step .n{font:500 12px 'DM Mono',monospace;color:var(--mute);padding-top:5px}
+.step h3{color:var(--mute);transition:color .3s;font-size:21px}
+.step p{color:var(--mute);font-size:16px;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .4s,margin .4s}
+.step.on h3{color:var(--head)}.step.on .n{color:var(--y)}
+.step.on p{max-height:140px;opacity:1;margin-top:8px}
+.step .pg{position:absolute;left:0;bottom:-1px;height:2px;background:var(--y);width:0}
+.step.on .pg{animation:pg 6s linear forwards}
+@keyframes pg{to{width:100%}}
+.trace{stroke-width:2;fill:none}
+.scroll-x{animation:sx 6s linear infinite}
+@keyframes sx{to{transform:translateX(-200px)}}
+.rung{stroke:#4a4f56;stroke-width:3;fill:none}
+.flow{stroke:var(--y);stroke-width:3;fill:none;stroke-dasharray:8 10;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.lad text{font:500 13px 'DM Mono',monospace;fill:#AEB4BB}
+.pulse{animation:pl 1.4s ease-in-out infinite}
+@keyframes pl{50%{opacity:.25}}
+.hist{width:100%;display:flex;flex-direction:column;gap:10px}
+.hist div{background:#1f2124;border:1px solid #2d3034;border-radius:8px;padding:12px 14px;font-size:13px;color:#cfd4d9;display:flex;justify-content:space-between;gap:12px;opacity:0;transform:translateY(12px)}
+.hist div b{color:#fff;font-weight:600}
+.hist div span{font:500 11px 'DM Mono',monospace;color:var(--y);white-space:nowrap;align-self:center}
+.on .hist div{animation:up .5s forwards}
+.on .hist div:nth-child(2){animation-delay:.6s}.on .hist div:nth-child(3){animation-delay:1.2s}
+@keyframes up{to{opacity:1;transform:none}}
+/* screenshot */
+.shot{margin:48px 0 0;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(10,12,16,.6),0 0 0 1px var(--line);background:#111}
+.shot video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#111}
+.clipv{margin:28px 0 0}.clipv video{aspect-ratio:auto;height:auto}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:4px}
+.duo figure{margin:0}.duo video{aspect-ratio:16/10!important;object-fit:cover;object-position:top}.duo .shot{margin-top:20px}
+.duo figcaption{margin-top:12px;font-size:15px;color:var(--mute)}.duo figcaption b{display:block;color:var(--head);font-size:16px}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+.pod{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){.pod{grid-template-columns:1fr}}
+/* security */
+.dark{background:#1A1A1A;color:#C9CED4}
+.dark h2{color:#fff}.dark .lbl{color:#8a9199}.dark .lede{color:#A9B1BA}
+.pipe{max-width:620px;margin:44px auto 0}
+.pipe svg{width:100%;height:auto;display:block}
+.pipe text{font:500 13px Inter,sans-serif;fill:#fff}
+.pipe .sm{font:500 10.5px 'DM Mono',monospace;fill:#8a9199;letter-spacing:.12em}
+.dot{fill:var(--y)}
+/* cta + footer */
+.cta h2{max-width:15ch;font-size:clamp(36px,5vw,62px)}
+.cta .lede{margin:20px auto 32px}
+footer{background:#1A1A1A;color:#9AA2AB;font-size:13px;padding:56px 0 40px}
+.ft{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.ft .logo{height:60px}
+.tagl{font:500 11px 'DM Mono',monospace;letter-spacing:.24em;color:#c9ced4;margin-top:16px;text-transform:uppercase}
+.fl{display:flex;gap:22px;flex-wrap:wrap}.fl a{text-decoration:none;color:#c9ced4}.fl a:hover{color:#fff}
+.legal{margin-top:40px;padding-top:22px;border-top:1px solid #2b2e31;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+ <a class="logo" href="#top" aria-label="TRACI Industrial home"><span class="lg-c"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="89.0 372.0 186.00 61.00"><path fill="rgb(10.198975%, 10.198975%, 10.198975%)" d="M 94.183594 381.46875 L 129.921875 381.46875 L 129.921875 388.578125 L 118.277344 388.578125 L 118.277344 407.605469 L 104.496094 407.605469 L 104.496094 388.578125 L 94.183594 388.578125 Z M 94.183594 381.46875 "/><path fill-rule="evenodd" fill="rgb(10.198975%, 10.198975%, 10.198975%)" d="M 131.34375 381.46875 L 158.902344 381.46875 C 165.484375 381.46875 169.304688 384.933594 169.304688 389.824219 C 169.304688 394.269531 166.371094 397.378906 162.460938 398.714844 L 167.351562 404.136719 L 186.375 394.800781 L 177.484375 407.605469 L 154.105469 407.605469 L 147.523438 399.601562 L 144.234375 399.601562 L 144.234375 407.605469 L 131.34375 407.605469 Z M 144.234375 388.578125 L 154.28125 388.578125 C 155.171875 388.578125 155.613281 389.023438 155.613281 389.914062 L 155.613281 391.867188 C 155.613281 392.757812 155.171875 393.203125 154.28125 393.203125 L 144.234375 393.203125 Z M 144.234375 388.578125 "/><path fill="rgb(10.198975%, 10.198975%, 10.198975%)" d="M 183.53125 381.46875 L 197.574219 381.46875 L 213.3125 407.605469 L 199.621094 407.605469 L 189.839844 390.710938 L 169.484375 400.492188 Z M 183.53125 381.46875 "/><path fill="rgb(10.198975%, 10.198975%, 10.198975%)" d="M 252.960938 392.578125 C 252.960938 384.046875 245.9375 380.667969 233.492188 380.667969 L 230.824219 380.667969 C 217.488281 380.667969 210.378906 385.378906 210.378906 394.445312 C 210.378906 404.046875 216.601562 408.226562 230.824219 408.226562 L 232.601562 408.226562 C 245.9375 408.226562 252.339844 404.316406 252.960938 396.402344 L 239.449219 396.402344 C 239.003906 399.335938 237.046875 400.667969 232.601562 400.667969 L 229.9375 400.667969 C 225.933594 400.667969 224.335938 399.160156 224.335938 396.667969 L 224.335938 392.578125 C 224.335938 389.914062 226.113281 388.402344 230.378906 388.402344 L 232.601562 388.402344 C 237.046875 388.402344 239.183594 389.824219 239.449219 392.578125 Z M 252.960938 392.578125 "/><path fill="rgb(10.198975%, 10.198975%, 10.198975%)" d="M 254.472656 381.46875 L 267.808594 381.46875 L 267.808594 407.605469 L 254.472656 407.605469 Z M 254.472656 381.46875 "/><path fill="rgb(94.898987%, 74.508667%, 0%)" d="M 180.0625 407.605469 L 189.398438 394.089844 L 197.042969 407.605469 Z M 180.0625 407.605469 "/><path fill="rgb(25.878906%, 27.839661%, 30.979919%)" d="M 104.496094 410.183594 L 232.515625 410.183594 L 232.515625 426.894531 L 104.496094 426.894531 Z M 104.496094 410.183594 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 110.1875 414.273438 L 112.765625 414.273438 L 112.765625 423.339844 L 110.1875 423.339844 Z M 110.1875 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 118.898438 414.273438 L 121.566406 414.273438 L 124.945312 419.070312 L 124.945312 414.273438 L 127.523438 414.273438 L 127.523438 423.339844 L 124.945312 423.339844 L 121.476562 418.273438 L 121.476562 423.339844 L 118.898438 423.339844 Z M 118.898438 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 133.390625 414.273438 L 139.078125 414.273438 C 140.855469 414.273438 141.746094 415.339844 141.746094 416.9375 L 141.746094 420.671875 C 141.746094 422.273438 140.679688 423.339844 138.902344 423.339844 L 133.390625 423.339844 Z M 136.058594 416.40625 L 138.191406 416.40625 C 138.78125 416.40625 139.078125 416.703125 139.078125 417.292969 L 139.078125 420.226562 C 139.078125 420.820312 138.78125 421.117188 138.191406 421.117188 L 136.058594 421.117188 Z M 136.058594 416.40625 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 147.4375 414.273438 L 150.101562 414.273438 L 150.101562 420.496094 C 150.101562 420.910156 150.308594 421.117188 150.726562 421.117188 L 152.503906 421.117188 C 152.917969 421.117188 153.125 420.910156 153.125 420.496094 L 153.125 414.273438 L 155.792969 414.273438 L 155.792969 420.9375 C 155.792969 422.539062 154.546875 423.339844 152.949219 423.339844 L 150.28125 423.339844 C 148.503906 423.339844 147.4375 422.363281 147.4375 420.9375 Z M 147.4375 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 169.484375 414.273438 L 169.484375 416.316406 L 165.039062 416.316406 C 164.625 416.316406 164.417969 416.523438 164.417969 416.9375 L 164.417969 417.027344 C 164.417969 417.441406 164.625 417.648438 165.039062 417.648438 L 167.261719 417.648438 C 168.773438 417.648438 169.484375 418.539062 169.484375 419.871094 L 169.484375 421.027344 C 169.484375 422.449219 168.59375 423.339844 166.996094 423.339844 L 161.925781 423.339844 L 161.925781 421.207031 L 166.371094 421.207031 C 166.726562 421.207031 166.90625 421.027344 166.90625 420.671875 L 166.90625 420.40625 C 166.90625 420.050781 166.726562 419.871094 166.371094 419.871094 L 164.148438 419.871094 C 162.550781 419.871094 161.839844 418.984375 161.839844 417.648438 L 161.839844 416.492188 C 161.839844 415.070312 162.726562 414.273438 164.328125 414.273438 Z M 169.484375 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 174.195312 414.273438 L 182.105469 414.273438 L 182.105469 416.40625 L 179.441406 416.40625 L 179.441406 423.339844 L 176.773438 423.339844 L 176.773438 416.40625 L 174.195312 416.40625 Z M 174.195312 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 187.175781 414.273438 L 193.042969 414.273438 C 194.640625 414.273438 195.355469 415.160156 195.355469 416.316406 L 195.355469 418.273438 C 195.355469 419.25 194.820312 419.871094 193.84375 420.140625 L 195.710938 423.339844 L 192.863281 423.339844 L 191.085938 420.316406 L 189.753906 420.316406 L 189.753906 423.339844 L 187.175781 423.339844 Z M 189.753906 416.40625 L 192.242188 416.40625 C 192.539062 416.40625 192.6875 416.554688 192.6875 416.851562 L 192.6875 417.738281 C 192.6875 418.035156 192.539062 418.183594 192.242188 418.183594 L 189.753906 418.183594 Z M 189.753906 416.40625 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 200.421875 414.273438 L 203 414.273438 L 203 423.339844 L 200.421875 423.339844 Z M 200.421875 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 207.175781 423.339844 L 210.824219 414.273438 L 213.84375 414.273438 L 217.3125 423.339844 L 214.644531 423.339844 L 214.023438 421.648438 L 210.464844 421.648438 L 209.753906 423.339844 Z M 212.246094 416.851562 L 211.265625 419.695312 L 213.222656 419.695312 Z M 212.246094 416.851562 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 221.578125 414.273438 L 224.15625 414.273438 L 224.15625 421.117188 L 228.246094 421.117188 L 228.246094 423.339844 L 221.578125 423.339844 Z M 221.578125 414.273438 "/><path fill="rgb(94.898987%, 74.508667%, 0%)" d="M 234.648438 410.183594 L 267.808594 410.183594 L 267.808594 426.894531 L 234.648438 426.894531 Z M 234.648438 410.183594 "/><path fill-rule="evenodd" fill="rgb(10.198975%, 10.198975%, 10.198975%)" d="M 239.269531 424.585938 L 244.695312 412.671875 L 250.648438 412.671875 L 256.074219 424.585938 L 251.449219 424.585938 L 250.472656 422.363281 L 244.695312 422.363281 L 243.625 424.585938 Z M 247.539062 416.050781 L 245.9375 419.695312 L 249.136719 419.695312 Z M 257.851562 412.671875 L 261.941406 412.671875 L 261.941406 424.585938 L 257.851562 424.585938 Z M 257.851562 412.671875 "/></svg></span><span class="lg-r"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="340.0 372.0 185.00 61.00"><path fill="rgb(100%, 100%, 100%)" d="M 344.683594 381.46875 L 380.421875 381.46875 L 380.421875 388.578125 L 368.777344 388.578125 L 368.777344 407.605469 L 354.996094 407.605469 L 354.996094 388.578125 L 344.683594 388.578125 Z M 344.683594 381.46875 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 381.84375 381.46875 L 409.402344 381.46875 C 415.984375 381.46875 419.804688 384.933594 419.804688 389.824219 C 419.804688 394.269531 416.871094 397.378906 412.960938 398.714844 L 417.851562 404.136719 L 436.875 394.800781 L 427.984375 407.605469 L 404.605469 407.605469 L 398.023438 399.601562 L 394.734375 399.601562 L 394.734375 407.605469 L 381.84375 407.605469 Z M 394.734375 388.578125 L 404.78125 388.578125 C 405.671875 388.578125 406.113281 389.023438 406.113281 389.914062 L 406.113281 391.867188 C 406.113281 392.757812 405.671875 393.203125 404.78125 393.203125 L 394.734375 393.203125 Z M 394.734375 388.578125 "/><path fill="rgb(100%, 100%, 100%)" d="M 434.03125 381.46875 L 448.074219 381.46875 L 463.8125 407.605469 L 450.121094 407.605469 L 440.339844 390.710938 L 419.984375 400.492188 Z M 434.03125 381.46875 "/><path fill="rgb(100%, 100%, 100%)" d="M 503.460938 392.578125 C 503.460938 384.046875 496.4375 380.667969 483.992188 380.667969 L 481.324219 380.667969 C 467.988281 380.667969 460.878906 385.378906 460.878906 394.445312 C 460.878906 404.046875 467.101562 408.226562 481.324219 408.226562 L 483.101562 408.226562 C 496.4375 408.226562 502.839844 404.316406 503.460938 396.402344 L 489.949219 396.402344 C 489.503906 399.335938 487.546875 400.667969 483.101562 400.667969 L 480.4375 400.667969 C 476.433594 400.667969 474.835938 399.160156 474.835938 396.667969 L 474.835938 392.578125 C 474.835938 389.914062 476.613281 388.402344 480.878906 388.402344 L 483.101562 388.402344 C 487.546875 388.402344 489.683594 389.824219 489.949219 392.578125 Z M 503.460938 392.578125 "/><path fill="rgb(100%, 100%, 100%)" d="M 504.972656 381.46875 L 518.308594 381.46875 L 518.308594 407.605469 L 504.972656 407.605469 Z M 504.972656 381.46875 "/><path fill="rgb(94.898987%, 74.508667%, 0%)" d="M 430.5625 407.605469 L 439.898438 394.089844 L 447.542969 407.605469 Z M 430.5625 407.605469 "/><path fill="rgb(25.878906%, 27.839661%, 30.979919%)" d="M 354.996094 410.183594 L 483.015625 410.183594 L 483.015625 426.894531 L 354.996094 426.894531 Z M 354.996094 410.183594 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 360.6875 414.273438 L 363.265625 414.273438 L 363.265625 423.339844 L 360.6875 423.339844 Z M 360.6875 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 369.398438 414.273438 L 372.066406 414.273438 L 375.445312 419.070312 L 375.445312 414.273438 L 378.023438 414.273438 L 378.023438 423.339844 L 375.445312 423.339844 L 371.976562 418.273438 L 371.976562 423.339844 L 369.398438 423.339844 Z M 369.398438 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 383.890625 414.273438 L 389.578125 414.273438 C 391.355469 414.273438 392.246094 415.339844 392.246094 416.9375 L 392.246094 420.671875 C 392.246094 422.273438 391.179688 423.339844 389.402344 423.339844 L 383.890625 423.339844 Z M 386.558594 416.40625 L 388.691406 416.40625 C 389.28125 416.40625 389.578125 416.703125 389.578125 417.292969 L 389.578125 420.226562 C 389.578125 420.820312 389.28125 421.117188 388.691406 421.117188 L 386.558594 421.117188 Z M 386.558594 416.40625 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 397.9375 414.273438 L 400.601562 414.273438 L 400.601562 420.496094 C 400.601562 420.910156 400.808594 421.117188 401.226562 421.117188 L 403.003906 421.117188 C 403.417969 421.117188 403.625 420.910156 403.625 420.496094 L 403.625 414.273438 L 406.292969 414.273438 L 406.292969 420.9375 C 406.292969 422.539062 405.046875 423.339844 403.449219 423.339844 L 400.78125 423.339844 C 399.003906 423.339844 397.9375 422.363281 397.9375 420.9375 Z M 397.9375 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 419.984375 414.273438 L 419.984375 416.316406 L 415.539062 416.316406 C 415.125 416.316406 414.917969 416.523438 414.917969 416.9375 L 414.917969 417.027344 C 414.917969 417.441406 415.125 417.648438 415.539062 417.648438 L 417.761719 417.648438 C 419.273438 417.648438 419.984375 418.539062 419.984375 419.871094 L 419.984375 421.027344 C 419.984375 422.449219 419.09375 423.339844 417.496094 423.339844 L 412.425781 423.339844 L 412.425781 421.207031 L 416.871094 421.207031 C 417.226562 421.207031 417.40625 421.027344 417.40625 420.671875 L 417.40625 420.40625 C 417.40625 420.050781 417.226562 419.871094 416.871094 419.871094 L 414.648438 419.871094 C 413.050781 419.871094 412.339844 418.984375 412.339844 417.648438 L 412.339844 416.492188 C 412.339844 415.070312 413.226562 414.273438 414.828125 414.273438 Z M 419.984375 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 424.695312 414.273438 L 432.605469 414.273438 L 432.605469 416.40625 L 429.941406 416.40625 L 429.941406 423.339844 L 427.273438 423.339844 L 427.273438 416.40625 L 424.695312 416.40625 Z M 424.695312 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 437.675781 414.273438 L 443.542969 414.273438 C 445.140625 414.273438 445.855469 415.160156 445.855469 416.316406 L 445.855469 418.273438 C 445.855469 419.25 445.320312 419.871094 444.34375 420.140625 L 446.210938 423.339844 L 443.363281 423.339844 L 441.585938 420.316406 L 440.253906 420.316406 L 440.253906 423.339844 L 437.675781 423.339844 Z M 440.253906 416.40625 L 442.742188 416.40625 C 443.039062 416.40625 443.1875 416.554688 443.1875 416.851562 L 443.1875 417.738281 C 443.1875 418.035156 443.039062 418.183594 442.742188 418.183594 L 440.253906 418.183594 Z M 440.253906 416.40625 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 450.921875 414.273438 L 453.5 414.273438 L 453.5 423.339844 L 450.921875 423.339844 Z M 450.921875 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 457.675781 423.339844 L 461.324219 414.273438 L 464.34375 414.273438 L 467.8125 423.339844 L 465.144531 423.339844 L 464.523438 421.648438 L 460.964844 421.648438 L 460.253906 423.339844 Z M 462.746094 416.851562 L 461.765625 419.695312 L 463.722656 419.695312 Z M 462.746094 416.851562 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 472.078125 414.273438 L 474.65625 414.273438 L 474.65625 421.117188 L 478.746094 421.117188 L 478.746094 423.339844 L 472.078125 423.339844 Z M 472.078125 414.273438 "/><path fill="rgb(94.898987%, 74.508667%, 0%)" d="M 485.148438 410.183594 L 518.308594 410.183594 L 518.308594 426.894531 L 485.148438 426.894531 Z M 485.148438 410.183594 "/><path fill-rule="evenodd" fill="rgb(10.198975%, 10.198975%, 10.198975%)" d="M 489.769531 424.585938 L 495.195312 412.671875 L 501.148438 412.671875 L 506.574219 424.585938 L 501.949219 424.585938 L 500.972656 422.363281 L 495.195312 422.363281 L 494.125 424.585938 Z M 498.039062 416.050781 L 496.4375 419.695312 L 499.636719 419.695312 Z M 508.351562 412.671875 L 512.441406 412.671875 L 512.441406 424.585938 L 508.351562 424.585938 Z M 508.351562 412.671875 "/></svg></span></a>
+ <nav><a href="#how">How it works</a><a href="#intel">Intel</a><a href="#demo-video">Demo</a><a href="#results">Results</a><a class="btn b-y" href="#demo">Book a demo</a></nav>
+</div></header>
+
+<main id="top">
+<section class="wrap hero">
+ <div>
+  <div class="lbl">Machine Intelligence for industrial maintenance</div>
+  <h1>Find out why the machine stopped, <span class="hl">6.5x faster.</span></h1>
+  <p class="lede">TRACI reads the machine's PLC program, prints, and live data, then tells the technician on shift what went wrong in plain language.</p>
+  <div class="ctas"><a class="btn b-y" href="#demo">Book a demo</a><a class="btn b-g" href="#how">See how it works</a></div>
+  <div class="works"><b>Works with</b><span>Rockwell Logix</span><span>SLC 500</span><span>Siemens S7 Classic</span></div>
+ </div>
+ <div>
+  <div class="app" aria-label="Animated example of a technician asking TRACI Assist about a robot fault">
+   <div class="bar"><i></i><i></i><i></i><em>TRACI Assist</em></div>
+   <div class="appb">
+    <div class="side">
+     <div class="ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="209.0 362.0 76.00 76.00"><path fill="rgb(10.198975%, 10.198975%, 10.198975%)" d="M 226.648438 365.25 L 269.851562 365.25 C 270.796875 365.25 271.730469 365.34375 272.660156 365.527344 C 273.585938 365.710938 274.488281 365.984375 275.359375 366.347656 C 276.234375 366.707031 277.0625 367.152344 277.851562 367.675781 C 278.636719 368.203125 279.363281 368.800781 280.03125 369.46875 C 280.699219 370.136719 281.296875 370.863281 281.824219 371.648438 C 282.347656 372.4375 282.792969 373.265625 283.152344 374.140625 C 283.515625 375.011719 283.789062 375.914062 283.972656 376.839844 C 284.15625 377.769531 284.25 378.703125 284.25 379.648438 L 284.25 422.851562 C 284.25 423.796875 284.15625 424.730469 283.972656 425.660156 C 283.789062 426.585938 283.515625 427.488281 283.152344 428.359375 C 282.792969 429.234375 282.347656 430.0625 281.824219 430.851562 C 281.296875 431.636719 280.699219 432.363281 280.03125 433.03125 C 279.363281 433.699219 278.636719 434.296875 277.851562 434.824219 C 277.0625 435.347656 276.234375 435.792969 275.359375 436.152344 C 274.488281 436.515625 273.585938 436.789062 272.660156 436.972656 C 271.730469 437.15625 270.796875 437.25 269.851562 437.25 L 226.648438 437.25 C 225.703125 437.25 224.769531 437.15625 223.839844 436.972656 C 222.914062 436.789062 222.011719 436.515625 221.140625 436.152344 C 220.265625 435.792969 219.4375 435.347656 218.648438 434.824219 C 217.863281 434.296875 217.136719 433.699219 216.46875 433.03125 C 215.800781 432.363281 215.203125 431.636719 214.675781 430.851562 C 214.152344 430.0625 213.707031 429.234375 213.347656 428.359375 C 212.984375 427.488281 212.710938 426.585938 212.527344 425.660156 C 212.34375 424.730469 212.25 423.796875 212.25 422.851562 L 212.25 379.648438 C 212.25 378.703125 212.34375 377.769531 212.527344 376.839844 C 212.710938 375.914062 212.984375 375.011719 213.347656 374.140625 C 213.707031 373.265625 214.152344 372.4375 214.675781 371.648438 C 215.203125 370.863281 215.800781 370.136719 216.46875 369.46875 C 217.136719 368.800781 217.863281 368.203125 218.648438 367.675781 C 219.4375 367.152344 220.265625 366.707031 221.140625 366.347656 C 222.011719 365.984375 222.914062 365.710938 223.839844 365.527344 C 224.769531 365.34375 225.703125 365.25 226.648438 365.25 Z M 226.648438 365.25 "/><path fill="rgb(100%, 100%, 100%)" d="M 223.480469 377.410156 L 273.019531 377.410156 L 273.019531 391.03125 L 255.679688 391.03125 L 238.34375 425.089844 L 238.34375 391.03125 L 223.480469 391.03125 Z M 223.480469 377.410156 "/><path fill="rgb(94.898987%, 74.508667%, 0%)" d="M 258.15625 398.464844 L 269.921875 425.089844 L 244.597656 425.089844 Z M 258.15625 398.464844 "/></svg></div>
+     <div class="it">Home</div><div class="it on">Depal place fault</div><div class="it">Reports</div><div class="it">Machine Documents</div>
+     <div class="mode">AGENT<span>AskTRACI</span></div>
+    </div>
+    <div class="chat">
+     <div class="msgs">
+      <div class="q" id="hq"></div>
+      <div class="think" id="hth">Reading alarms, robot program and recipe</div>
+      <div class="a" id="ha"></div>
+     </div>
+     <div class="inp"><span class="t" id="hin"></span><span class="caret"></span><span class="send" id="hsend"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </div>
+   </div>
+  </div>
+  <p class="note">Simulated session for illustration.</p>
+ </div>
+</section>
+
+<section class="wrap" aria-label="A technician typing a question into TRACI">
+ <div class="clip reveal">
+  <div class="lbl">AskTRACI</div>
+  <h2>Ask about any machine on the floor.</h2>
+  <div class="mq"><div id="mq1"></div></div>
+  <div class="ov"><div class="bigin"><span class="t" id="bin"></span><span class="caret" style="background:#1A1A1A"></span><span class="send" id="bsend"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+  <div class="mq rev"><div id="mq2"></div></div>
+ </div>
+</section>
+
+<section class="band center" id="results">
+ <div class="wrap">
+  <div class="lbl">Results</div>
+  <h2>Less downtime on every breakdown.</h2>
+  <div class="res">
+   <div class="rc reveal"><div class="big"><span data-count="36">36</span><span class="u">%</span></div><p>Downtime fell roughly 36%, with more than 40 minutes of production recovered on every breakdown.</p></div>
+   <div class="rc reveal"><div class="big"><span data-count="6.5" data-dec="1">6.5</span><span class="u">x</span></div><p>Troubleshooting was 6.5x faster.</p></div>
+  </div>
+  <p class="basis">From an October 2026 audit of eight breakdowns at one plant, checked against the plant's own maintenance records.</p>
+ </div>
+</section>
+
+<section class="band" id="how" style="padding-top:0">
+ <div class="wrap">
+  <div class="lbl">How it works</div>
+  <h2>Ask a question. Get the cause.</h2>
+  <div class="how">
+   <div class="stage">
+    <div class="on"><span class="cap">TRACI Edge · live values</span>
+     <svg viewBox="0 0 400 260" aria-label="Signal traces recorded before a fault">
+      <defs><clipPath id="cw"><rect x="0" y="20" width="400" height="220"/></clipPath></defs>
+      <rect x="250" y="20" width="110" height="220" fill="rgba(242,190,0,.08)" stroke="rgba(242,190,0,.4)" stroke-dasharray="4 4"/>
+      <text x="255" y="36" style="font:500 10px 'DM Mono',monospace;fill:#F2BE00">MINUTES BEFORE FAULT</text>
+      <line x1="360" y1="20" x2="360" y2="240" stroke="#F2BE00" stroke-width="2"/>
+      <g clip-path="url(#cw)"><g class="scroll-x"><path class="trace" stroke="#B9B8B2" id="w1"/><path class="trace" stroke="#6f8fb0" id="w2"/><path class="trace" stroke="#F2BE00" id="w3"/></g></g>
+      <g style="font:500 10px 'DM Mono',monospace;fill:#8a9199"><text x="4" y="64">ROBOT Z HEIGHT</text><text x="4" y="134">GRIPPER VACUUM</text><text x="4" y="204">PLACE CONTACT</text></g>
+     </svg></div>
+    <div><span class="cap">TRACI Assist · program trace</span>
+     <svg class="lad" viewBox="0 0 400 260" aria-label="Ladder rung with one open contact highlighted">
+      <line class="rung" x1="20" y1="30" x2="20" y2="240"/><line class="rung" x1="380" y1="30" x2="380" y2="240"/>
+      <path class="flow" d="M20 90H70"/><path class="flow" d="M110 90H170"/>
+      <path class="rung" d="M210 90H300"/><path class="rung" d="M340 90H380"/>
+      <g stroke="#F2BE00" stroke-width="3"><line x1="70" y1="72" x2="70" y2="108"/><line x1="110" y1="72" x2="110" y2="108"/></g>
+      <g stroke="#F2BE00" stroke-width="3" class="pulse"><line x1="170" y1="72" x2="170" y2="108"/><line x1="210" y1="72" x2="210" y2="108"/></g>
+      <rect x="150" y="56" width="80" height="68" rx="8" fill="none" stroke="#F2BE00" stroke-width="1.5" stroke-dasharray="4 4" class="pulse"/>
+      <circle cx="320" cy="90" r="20" fill="none" stroke="#4a4f56" stroke-width="3"/>
+      <text x="54" y="62">STEP 60</text><text x="150" y="146" style="fill:#F2BE00">HEIGHT OK</text><text x="164" y="162" style="fill:#F2BE00;font-size:11px">OPEN</text><text x="290" y="62">PLACE</text>
+      <path class="rung" d="M20 200H70M110 200H300M340 200H380"/>
+      <g stroke="#4a4f56" stroke-width="3"><line x1="70" y1="182" x2="70" y2="218"/><line x1="110" y1="182" x2="110" y2="218"/></g>
+      <circle cx="320" cy="200" r="20" fill="none" stroke="#4a4f56" stroke-width="3"/>
+      <text x="58" y="172">GUARD</text><text x="292" y="172">READY</text>
+     </svg></div>
+    <div><span class="cap">Machine history</span>
+     <div class="hist">
+      <div><b>Depalletizer cell · place contact fault</b><span>RESOLVED</span></div>
+      <div>Cause: 2x4 stock run under a 1x6 recipe<span>CONFIRMED</span></div>
+      <div>Saved for the next shift and the next similar fault<span>SAVED</span></div>
+     </div></div>
+   </div>
+   <div role="tablist" aria-label="How TRACI works">
+    <button class="step" role="tab"><span class="n">01</span><span><h3>TRACI Edge records the machine</h3><p>Edge logs live values on the plant floor around the clock, including the minutes before a fault.</p></span><span class="pg"></span></button>
+    <button class="step" role="tab"><span class="n">02</span><span><h3>TRACI Assist finds the cause</h3><p>Assist traces the fault through the PLC program and prints, then answers in plain language with the exact code behind it.</p></span><span class="pg"></span></button>
+    <button class="step" role="tab"><span class="n">03</span><span><h3>Your team makes the fix</h3><p>The technician confirms the cause and repairs the machine. Every fix is saved, and TRACI uses it the next time a similar fault shows up.</p></span><span class="pg"></span></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="intel" style="padding-top:0">
+ <div class="wrap">
+  <div class="lbl">TRACI Intel</div>
+  <h2>OEE, alarms, and drift across the plant.</h2>
+  <p class="lede" style="margin-top:18px">TRACI Intel tracks OEE, alarms, and process drift on your machines, with SPC and anomaly detection on the signals TRACI Edge records.</p>
+  <figure class="shot clipv reveal"><video src="media/intel-dashboard.mp4" poster="media/intel-dashboard.jpg" autoplay muted loop playsinline aria-label="TRACI Intel machine dashboard showing OEE, machine state, production and alerts"></video></figure>
+  <div class="duo">
+   <figure class="reveal"><div class="shot clipv"><video src="media/edge-charts.mp4" poster="media/edge-charts.jpg" autoplay muted loop playsinline aria-label="TRACI Edge live PLC signal charts"></video></div><figcaption><b>TRACI Edge charts</b>Live and recorded PLC signals, stacked on one timeline.</figcaption></figure>
+   <figure class="reveal"><div class="shot clipv"><video src="media/intel-spc.mp4" poster="media/intel-spc.jpg" autoplay muted loop playsinline aria-label="TRACI Intel SPC chart for a spindle temperature signal"></video></div><figcaption><b>SPC per signal</b>Control limits and rule fires marked on every chart.</figcaption></figure>
+  </div>
+  <p class="basis">Demo machine shown.</p>
+ </div>
+</section>
+
+<section class="band center" id="demo-video" style="background:var(--soft)">
+ <div class="wrap">
+  <div class="lbl">Product demo</div>
+  <h2>Watch TRACI find a robot fault.</h2>
+  <p class="lede" style="margin-top:18px">A depalletizing robot faults while placing boards. The technician asks TRACI what went wrong and gets the cause, the code behind it, and the fix.</p>
+  <figure class="shot reveal"><video src="media/traci-robot-demo.mp4" poster="media/demo-poster.jpg" controls playsinline preload="metadata" aria-label="TRACI product demo: diagnosing a depalletizing robot fault"></video></figure>
+ </div>
+</section>
+
+
+<section class="band dark center" id="security">
+ <div class="wrap">
+  <div class="lbl">Security</div>
+  <h2>Your plant data moves one way: out.</h2>
+  <p class="lede" style="margin-top:18px">TRACI Edge is unidirectional, and requests for data are operator-gated. Your team opens TRACI Assist in a web browser.</p>
+  <div class="pipe reveal">
+   <svg viewBox="0 0 480 220" aria-label="Data moving one way from TRACI Edge on the plant floor to TRACI Assist">
+    <rect x="10" y="20" width="150" height="180" rx="12" fill="#232528" stroke="#34383d"/>
+    <text class="sm" x="28" y="48">PLANT FLOOR</text>
+    <rect x="28" y="64" width="114" height="40" rx="6" fill="#2d3034"/><text x="40" y="89">Controllers</text>
+    <rect x="28" y="120" width="114" height="56" rx="6" fill="#F2BE00"/><text x="40" y="146" style="fill:#1A1A1A;font-weight:700">TRACI Edge</text><text x="40" y="164" style="fill:#1A1A1A;font-size:11px">records live values</text>
+    <path d="M85 104v16" stroke="#8a9199" stroke-width="2"/>
+    <rect x="320" y="20" width="150" height="180" rx="12" fill="#232528" stroke="#34383d"/>
+    <text class="sm" x="338" y="48">HOSTED</text>
+    <rect x="338" y="64" width="114" height="56" rx="6" fill="#2d3034"/><text x="350" y="90" style="font-weight:700">TRACI Assist</text><text x="350" y="108" style="font-size:11px;fill:#AEB4BB">finds the cause</text>
+    <rect x="338" y="136" width="114" height="40" rx="6" fill="#2d3034"/><text x="350" y="161">Web browser</text>
+    <path d="M160 148H320" stroke="#3a3e43" stroke-width="2" stroke-dasharray="2 6"/>
+    <path d="M304 140l12 8-12 8" fill="none" stroke="#F2BE00" stroke-width="2.5"/>
+    <g id="dots"></g>
+    <text class="sm" x="190" y="132">ONE DIRECTION</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="interview">
+ <div class="wrap pod">
+  <figure class="shot reveal" style="margin:0"><video src="media/joel-reed-amp-podcast.mp4" poster="media/podcast-poster.jpg" controls playsinline preload="metadata" aria-label="Joel Reed, CEO of TRACI Industrial, on the AMP podcast"></video></figure>
+  <div>
+   <div class="lbl">Interview</div>
+   <h2>Joel Reed on the AMP podcast.</h2>
+   <p class="lede" style="margin-top:18px">TRACI Industrial CEO Joel Reed talks with Jonathan Kersting of the Pittsburgh Technology Council about TRACI and the maintenance teams it was built for.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band center cta" id="demo">
+ <div class="wrap">
+  <h2>Your machines are talking. Start listening.</h2>
+  <p class="lede">Bring a fault your team fought last month. We'll show you how TRACI would find it.</p>
+  <a class="btn b-y" href="#demo">Book a demo</a>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <div class="ft">
+  <div><span class="logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="340.0 372.0 185.00 61.00"><path fill="rgb(100%, 100%, 100%)" d="M 344.683594 381.46875 L 380.421875 381.46875 L 380.421875 388.578125 L 368.777344 388.578125 L 368.777344 407.605469 L 354.996094 407.605469 L 354.996094 388.578125 L 344.683594 388.578125 Z M 344.683594 381.46875 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 381.84375 381.46875 L 409.402344 381.46875 C 415.984375 381.46875 419.804688 384.933594 419.804688 389.824219 C 419.804688 394.269531 416.871094 397.378906 412.960938 398.714844 L 417.851562 404.136719 L 436.875 394.800781 L 427.984375 407.605469 L 404.605469 407.605469 L 398.023438 399.601562 L 394.734375 399.601562 L 394.734375 407.605469 L 381.84375 407.605469 Z M 394.734375 388.578125 L 404.78125 388.578125 C 405.671875 388.578125 406.113281 389.023438 406.113281 389.914062 L 406.113281 391.867188 C 406.113281 392.757812 405.671875 393.203125 404.78125 393.203125 L 394.734375 393.203125 Z M 394.734375 388.578125 "/><path fill="rgb(100%, 100%, 100%)" d="M 434.03125 381.46875 L 448.074219 381.46875 L 463.8125 407.605469 L 450.121094 407.605469 L 440.339844 390.710938 L 419.984375 400.492188 Z M 434.03125 381.46875 "/><path fill="rgb(100%, 100%, 100%)" d="M 503.460938 392.578125 C 503.460938 384.046875 496.4375 380.667969 483.992188 380.667969 L 481.324219 380.667969 C 467.988281 380.667969 460.878906 385.378906 460.878906 394.445312 C 460.878906 404.046875 467.101562 408.226562 481.324219 408.226562 L 483.101562 408.226562 C 496.4375 408.226562 502.839844 404.316406 503.460938 396.402344 L 489.949219 396.402344 C 489.503906 399.335938 487.546875 400.667969 483.101562 400.667969 L 480.4375 400.667969 C 476.433594 400.667969 474.835938 399.160156 474.835938 396.667969 L 474.835938 392.578125 C 474.835938 389.914062 476.613281 388.402344 480.878906 388.402344 L 483.101562 388.402344 C 487.546875 388.402344 489.683594 389.824219 489.949219 392.578125 Z M 503.460938 392.578125 "/><path fill="rgb(100%, 100%, 100%)" d="M 504.972656 381.46875 L 518.308594 381.46875 L 518.308594 407.605469 L 504.972656 407.605469 Z M 504.972656 381.46875 "/><path fill="rgb(94.898987%, 74.508667%, 0%)" d="M 430.5625 407.605469 L 439.898438 394.089844 L 447.542969 407.605469 Z M 430.5625 407.605469 "/><path fill="rgb(25.878906%, 27.839661%, 30.979919%)" d="M 354.996094 410.183594 L 483.015625 410.183594 L 483.015625 426.894531 L 354.996094 426.894531 Z M 354.996094 410.183594 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 360.6875 414.273438 L 363.265625 414.273438 L 363.265625 423.339844 L 360.6875 423.339844 Z M 360.6875 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 369.398438 414.273438 L 372.066406 414.273438 L 375.445312 419.070312 L 375.445312 414.273438 L 378.023438 414.273438 L 378.023438 423.339844 L 375.445312 423.339844 L 371.976562 418.273438 L 371.976562 423.339844 L 369.398438 423.339844 Z M 369.398438 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 383.890625 414.273438 L 389.578125 414.273438 C 391.355469 414.273438 392.246094 415.339844 392.246094 416.9375 L 392.246094 420.671875 C 392.246094 422.273438 391.179688 423.339844 389.402344 423.339844 L 383.890625 423.339844 Z M 386.558594 416.40625 L 388.691406 416.40625 C 389.28125 416.40625 389.578125 416.703125 389.578125 417.292969 L 389.578125 420.226562 C 389.578125 420.820312 389.28125 421.117188 388.691406 421.117188 L 386.558594 421.117188 Z M 386.558594 416.40625 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 397.9375 414.273438 L 400.601562 414.273438 L 400.601562 420.496094 C 400.601562 420.910156 400.808594 421.117188 401.226562 421.117188 L 403.003906 421.117188 C 403.417969 421.117188 403.625 420.910156 403.625 420.496094 L 403.625 414.273438 L 406.292969 414.273438 L 406.292969 420.9375 C 406.292969 422.539062 405.046875 423.339844 403.449219 423.339844 L 400.78125 423.339844 C 399.003906 423.339844 397.9375 422.363281 397.9375 420.9375 Z M 397.9375 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 419.984375 414.273438 L 419.984375 416.316406 L 415.539062 416.316406 C 415.125 416.316406 414.917969 416.523438 414.917969 416.9375 L 414.917969 417.027344 C 414.917969 417.441406 415.125 417.648438 415.539062 417.648438 L 417.761719 417.648438 C 419.273438 417.648438 419.984375 418.539062 419.984375 419.871094 L 419.984375 421.027344 C 419.984375 422.449219 419.09375 423.339844 417.496094 423.339844 L 412.425781 423.339844 L 412.425781 421.207031 L 416.871094 421.207031 C 417.226562 421.207031 417.40625 421.027344 417.40625 420.671875 L 417.40625 420.40625 C 417.40625 420.050781 417.226562 419.871094 416.871094 419.871094 L 414.648438 419.871094 C 413.050781 419.871094 412.339844 418.984375 412.339844 417.648438 L 412.339844 416.492188 C 412.339844 415.070312 413.226562 414.273438 414.828125 414.273438 Z M 419.984375 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 424.695312 414.273438 L 432.605469 414.273438 L 432.605469 416.40625 L 429.941406 416.40625 L 429.941406 423.339844 L 427.273438 423.339844 L 427.273438 416.40625 L 424.695312 416.40625 Z M 424.695312 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 437.675781 414.273438 L 443.542969 414.273438 C 445.140625 414.273438 445.855469 415.160156 445.855469 416.316406 L 445.855469 418.273438 C 445.855469 419.25 445.320312 419.871094 444.34375 420.140625 L 446.210938 423.339844 L 443.363281 423.339844 L 441.585938 420.316406 L 440.253906 420.316406 L 440.253906 423.339844 L 437.675781 423.339844 Z M 440.253906 416.40625 L 442.742188 416.40625 C 443.039062 416.40625 443.1875 416.554688 443.1875 416.851562 L 443.1875 417.738281 C 443.1875 418.035156 443.039062 418.183594 442.742188 418.183594 L 440.253906 418.183594 Z M 440.253906 416.40625 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 450.921875 414.273438 L 453.5 414.273438 L 453.5 423.339844 L 450.921875 423.339844 Z M 450.921875 414.273438 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 457.675781 423.339844 L 461.324219 414.273438 L 464.34375 414.273438 L 467.8125 423.339844 L 465.144531 423.339844 L 464.523438 421.648438 L 460.964844 421.648438 L 460.253906 423.339844 Z M 462.746094 416.851562 L 461.765625 419.695312 L 463.722656 419.695312 Z M 462.746094 416.851562 "/><path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" d="M 472.078125 414.273438 L 474.65625 414.273438 L 474.65625 421.117188 L 478.746094 421.117188 L 478.746094 423.339844 L 472.078125 423.339844 Z M 472.078125 414.273438 "/><path fill="rgb(94.898987%, 74.508667%, 0%)" d="M 485.148438 410.183594 L 518.308594 410.183594 L 518.308594 426.894531 L 485.148438 426.894531 Z M 485.148438 410.183594 "/><path fill-rule="evenodd" fill="rgb(10.198975%, 10.198975%, 10.198975%)" d="M 489.769531 424.585938 L 495.195312 412.671875 L 501.148438 412.671875 L 506.574219 424.585938 L 501.949219 424.585938 L 500.972656 422.363281 L 495.195312 422.363281 L 494.125 424.585938 Z M 498.039062 416.050781 L 496.4375 419.695312 L 499.636719 419.695312 Z M 508.351562 412.671875 L 512.441406 412.671875 L 512.441406 424.585938 L 508.351562 424.585938 Z M 508.351562 412.671875 "/></svg></span><div class="tagl">Your machines are talking. Start listening.</div></div>
+  <div class="fl"><a href="#how">How it works</a><a href="#results">Results</a><a href="#demo">Book a demo</a></div>
+ </div>
+ <div class="legal"><span>© 2026 TRACI Industrial, Inc. · Pittsburgh, PA</span><span>TRACI stands for Troubleshooting, Reasoning And Cause Interpretation.</span></div>
+</div></footer>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const $=id=>document.getElementById(id);
+
+const hq=$('hq'),ha=$('ha'),hth=$('hth'),hin=$('hin'),hs=$('hsend');
+const Q="The depal robot faulted when it went to place the boards. What happened?";
+const A=["The robot stopped on <b>alarm 4021, Place contact high</b>, at step 60 of the PLACE_LAYER routine.",
+"<b>The cause is the material on the pallet.</b> The active recipe sets the place height for 3/4 in boards, and the vision check measured 2x4 stock, so the robot met the stack early.",
+'<div class="src"><span>Alarm history</span><span>PLACE_LAYER · step 60</span><span>Recipe R-12</span></div>'];
+const part=p=>p.startsWith('<div')?p:'<p style="margin:0 0 8px">'+p+'</p>';
+async function hero(){
+ for(;;){
+  hq.className='q';ha.className='a';hth.style.opacity=0;ha.innerHTML='';hq.textContent='';hin.textContent='';hs.classList.remove('go');
+  await sleep(900);
+  for(const ch of Q){hin.textContent+=ch;await sleep(38+Math.random()*40)}
+  hs.classList.add('go');await sleep(500);
+  hq.textContent=Q;hin.textContent='';hs.classList.remove('go');hq.classList.add('show');
+  await sleep(500);hth.style.opacity=1;await sleep(1700);hth.style.opacity=0;
+  ha.classList.add('show');
+  for(const p of A){ha.insertAdjacentHTML('beforeend',part(p));await sleep(900)}
+  await sleep(5200);
+ }
+}
+if(RM){hq.textContent=Q;hq.classList.add('show');ha.innerHTML=A.map(part).join('');ha.classList.add('show')}else hero();
+
+const bin=$('bin'),bs=$('bsend');
+const QS=["Conveyor 3 stops every time the press indexes","The depal robot faulted placing boards. What happened?","Why won't the hydraulic unit build pressure after startup?","Case packer keeps stopping on a jam alarm with no jam","What does this interlock do on the palletizer?"];
+async function band(){let i=0;
+ for(;;){const q=QS[i++%QS.length];bin.textContent='';bs.classList.remove('go');await sleep(700);
+  for(const ch of q){bin.textContent+=ch;await sleep(45+Math.random()*45)}
+  bs.classList.add('go');await sleep(2200)}}
+if(RM)bin.textContent=QS[0];else band();
+
+const M1=["Why does conveyor 3 stop when the press indexes?","What does this interlock do?","Which permissive is missing for cycle start?","Why won't the hydraulic unit build pressure?","What changed before the fault?","Where is this input wired?"],
+M2=["Why is the case packer stopping on a jam alarm?","What does alarm 4021 mean?","Which recipe is the robot running?","What did the last tech do to fix this?","Why won't the line come out of manual?","What should I check first?"];
+$('mq1').innerHTML=[...M1,...M1].map(q=>'<span>'+q+'</span>').join('');
+$('mq2').innerHTML=[...M2,...M2].map(q=>'<span>'+q+'</span>').join('');
+
+function wave(fn,y0){let d='';for(let x=0;x<=600;x+=4){d+=(x?'L':'M')+x+' '+(y0+fn(x)).toFixed(1)}return d}
+$('w1').setAttribute('d',wave(x=>-Math.min(1,x/80)*18+Math.sin(x/9)*2.5+(x%200>170?Math.min(26,(x%200-170)*1.2):0),78));
+$('w2').setAttribute('d',wave(x=>((x%200)<150?-14:10),140));
+$('w3').setAttribute('d',wave(x=>((x%200)<120?-14:12),210));
+
+const steps=[...document.querySelectorAll('.step')],panes=[...document.querySelectorAll('.stage>div')];let cur=0,tm;
+function go(i){cur=i;steps.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-selected',k===i)});panes.forEach((p,k)=>p.classList.toggle('on',k===i));
+ clearTimeout(tm);if(!RM)tm=setTimeout(()=>go((cur+1)%steps.length),6000)}
+steps.forEach((s,i)=>s.addEventListener('click',()=>go(i)));go(0);
+
+if(!RM)$('dots').innerHTML=[0,1,2,3,4].map(k=>`<circle class="dot" r="4" cy="148"><animate attributeName="cx" from="168" to="300" dur="2.5s" begin="${k*.5}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="2.5s" begin="${k*.5}s" repeatCount="indefinite"/></circle>`).join('');
+
+const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;e.target.classList.add('in');io.unobserve(e.target);
+ e.target.querySelectorAll('[data-count]').forEach(n=>{const end=+n.dataset.count,dec=+(n.dataset.dec||0);if(RM)return;const t0=performance.now();
+  const st=now=>{const k=Math.min(1,(now-t0)/1400);n.textContent=(end*(1-Math.pow(1-k,3))).toFixed(dec);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}},{threshold:.25});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
