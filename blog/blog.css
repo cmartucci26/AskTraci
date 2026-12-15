@@ -73,3 +73,7 @@ footer{background:#1A1A1A;color:#9AA2AB;font-size:13px;padding:56px 0 40px}
 .cta-band p{margin:18px auto 30px;color:#A9B1BA;font-size:18px;max-width:48ch}
 .related{padding-block:clamp(56px,8vw,96px)}
 .blog-head{padding-block:clamp(56px,8vw,110px) 0}
+.prose ul{margin:0 0 1.2em;padding-left:1.2em}.prose li{margin-bottom:.5em}
+.prose .note{background:var(--soft);border-radius:12px;padding:22px 26px;margin:2em 0;font-size:16px;line-height:1.65}
+.prose .note p{margin:0}
+.prose .aside{font-size:15px;color:var(--mute);border-left:2px solid var(--line);padding-left:16px}
